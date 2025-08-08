@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.env
+venv/
+*.pyo
+*.pyd
+.Python
+env/
+.idea/
+.vscode/
+.DS_Store
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VSCode settings
+.vscode/
+
+# Logs
+*.log
+
+# System files
+Thumbs.db
