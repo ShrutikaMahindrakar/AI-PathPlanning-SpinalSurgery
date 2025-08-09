@@ -5,3 +5,5 @@ stable-baselines3
 torch
 streamlit
 pytest
+shimmy
+tensorboard
