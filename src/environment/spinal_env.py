@@ -2,6 +2,7 @@ import gym
 from gym import spaces
 import numpy as np
 import matplotlib.pyplot as plt
+import matplotlib.patches as patches
 from dataclasses import dataclass
 
 @dataclass
@@ -9,6 +10,7 @@ class Obstacle:
     x: float
     y: float
     radius: float
+
 
 class SpinalPathPlanningEnv(gym.Env):
     """
@@ -19,7 +21,7 @@ class SpinalPathPlanningEnv(gym.Env):
 
     metadata = {'render.modes': ['human', 'rgb_array']}
 
-    def __init__(self, space_size=10.0, max_steps=200, seed=None):
+    def __init__(self, space_size=10.0, max_steps=200, seed=None, randomize_obstacles=False):
         super().__init__()
 
         self.space_size = space_size
@@ -27,16 +29,20 @@ class SpinalPathPlanningEnv(gym.Env):
         self.current_step = 0
         self.seed(seed)
         self.tool_radius=0.3
+        self.randomize_obstacles = randomize_obstacles
+
+         # RNG
+        self.np_random, _ = gym.utils.seeding.np_random(seed)
 
         # Observation space: [tool_x, tool_y, target_x, target_y]
         low_obs = np.array([0, 0, 0, 0], dtype=np.float32)
-        high_obs = np.array([space_size, space_size, space_size, space_size], dtype=np.float32)
+        high_obs = np.array([self.space_size, self.space_size, self.space_size, self.space_size], dtype=np.float32)
         self.observation_space = spaces.Box(low=low_obs, high=high_obs, dtype=np.float32)
 
         # Action space: delta_x, delta_y bounded by max_step_size
         self.max_step_size = 1.0
-        self.action_space = spaces.Box(low=np.array([-self.max_step_size, -self.max_step_size]),
-                                       high=np.array([self.max_step_size, self.max_step_size]),
+        self.action_space = spaces.Box(low=np.array([-self.max_step_size, -self.max_step_size],dtype=np.float32),
+                                       high=np.array([self.max_step_size, self.max_step_size],dtype=np.float32),
                                        dtype=np.float32)
 
         # Obstacles - List of Obstacle instances for clarity
